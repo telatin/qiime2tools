@@ -45,6 +45,10 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y unzip
 
+      # Upgrade toolchain so older Perls can configure modern dists
+      - name: Upgrade toolchain
+        run: cpanm --notest ExtUtils::MakeMaker CPAN::Meta
+
       # Install Dist::Zilla and common plugins
       - name: Install Dist::Zilla
         run: |
