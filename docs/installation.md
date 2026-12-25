@@ -49,7 +49,7 @@ The following Perl modules are required:
 - `Carp` (1.2+)
 - `Cwd` (3.31+)
 - `Term::ANSIColor` (3.00+)
-- `YAML::PP` (0.38 - **Important**: Version 0.38 specifically, later versions may not be compatible)
+- `YAML::PP` (v0.39.0 or later)
 - `Capture::Tiny` (0.48+)
 - `File::Basename` (2.82+)
 - `autodie` (2.10+)
@@ -104,8 +104,8 @@ my $artifact = Qiime2::Artifact->new({
 
 ### YAML::PP Version Issues
 
-If you experience issues with YAML parsing, ensure you have the correct version:
+This module requires YAML::PP v0.39.0 or later, which supports unknown YAML tags (such as `!ref` and `!cite`) used in QIIME 2 provenance files. Install with:
 
 ```bash
-cpanm YAML::PP@0.38
+cpanm YAML::PP
 ```

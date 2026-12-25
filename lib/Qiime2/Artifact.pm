@@ -436,7 +436,7 @@ sub _YAMLLoad {
     _crash undef, "YAML string empty or undefined: unexpected error";
   }
   
-  my $ypp = YAML::PP->new;
+  my $ypp = YAML::PP->new( schema => [qw( + Catchall )] );
   my $result = eval { $ypp->load_string($string) };
   
   if ($@) {

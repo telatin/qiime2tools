@@ -37,7 +37,7 @@ make install
   - Carp
   - Cwd
   - Term::ANSIColor
-  - YAML::PP (<0.38.1 :warning:)
+  - YAML::PP (v0.39.0+)
   - Capture::Tiny
   - File::Basename
 

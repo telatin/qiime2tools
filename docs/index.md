@@ -61,7 +61,7 @@ qzoom --cite artifact.qza
 
 - Perl 5.14 or later
 - UnZip 6.00 or compatible
-- YAML::PP (version 0.38)
+- YAML::PP (v0.39.0 or later)
 
 ## License
 
