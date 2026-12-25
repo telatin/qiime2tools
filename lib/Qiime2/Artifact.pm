@@ -12,7 +12,7 @@ use YAML::PP;
 use Capture::Tiny ':all';
 use File::Basename;
 
-$Qiime2::Artifact::VERSION = '0.14.0';
+$Qiime2::Artifact::VERSION = '0.15.0';
 
 use constant {
     VALID_PARAMETERS => {
@@ -199,7 +199,7 @@ sub _getAncestry {
         $parents++;
         foreach my $child ( @{ $self->{parents}->{$item}->{from} } ) {
           if (defined $child) {
-            push( @{ $output[$last_index + 1 ] }, $child) if ($found{$child});
+            push( @{ $output[$last_index + 1 ] }, $child) unless $found{$child};
             $found{$child}++;
           }
         }
@@ -250,7 +250,7 @@ sub _check_unzip {
   return 2 if $output->{stderr} =~ /$pattern/i;
 
   # Last resort: check if binary is in PATH
-  system(['which', $unzip_path]);
+  system('which', $unzip_path);
   if ($?) {
     _crash(undef, "Trying under non Linux/MacOS: <which $unzip_path> returned $?.\n".
     "#Debug: $output->{stdout}\n#Debug: $output->{stderr}\n");
@@ -359,7 +359,7 @@ sub extract_file {
     }
     
     # Write extracted content to the target file
-    open my $fh, '>', $target_path or _crash($self, "Cannot open $target_path for writing: $!");
+    open my $fh, '>', $target_path;
     binmode $fh;
     print $fh $result->{stdout};
     close $fh;
