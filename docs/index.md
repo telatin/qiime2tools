@@ -60,7 +60,7 @@ qzoom --cite artifact.qza
 ## Requirements
 
 - Perl 5.14 or later
-- UnZip 6.00 or compatible
+- Core `IO::Uncompress::Unzip`
 - YAML::PP (v0.39.0 or later)
 
 ## License

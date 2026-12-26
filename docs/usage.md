@@ -17,14 +17,12 @@ my $artifact = Qiime2::Artifact->new({
 The `new()` constructor accepts the following parameters:
 
 - `filename` (required): Path to the artifact file (.qza or .qzv)
-- `unzip` (optional): Path to unzip program (default: searches PATH)
 - `debug` (optional): Enable debug mode (default: 0)
 - `verbose` (optional): Enable verbose mode (default: 0)
 
 ```perl
 my $artifact = Qiime2::Artifact->new({
     filename => 'data/taxonomy.qzv',
-    unzip    => '/usr/bin/unzip',
     debug    => 1,
     verbose  => 1
 });
@@ -151,7 +149,6 @@ try {
 Common errors:
 - File not found
 - Invalid artifact format
-- Missing unzip program
 - Corrupted ZIP file
 - Invalid attribute access
 

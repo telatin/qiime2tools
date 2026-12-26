@@ -11,13 +11,12 @@ Creates a new Qiime2::Artifact object.
 **Parameters:**
 
 - `filename` (String, required) - Path to the artifact file
-- `unzip` (String, optional) - Path to unzip program
 - `debug` (Boolean, optional) - Enable debug mode
 - `verbose` (Boolean, optional) - Enable verbose mode
 
 **Returns:** Qiime2::Artifact object
 
-**Dies:** If file not found, unzip not available, or artifact is invalid
+**Dies:** If file not found, or artifact is invalid
 
 **Example:**
 
@@ -121,13 +120,9 @@ Retrieves parent artifact information.
 
 Builds the ancestry hierarchy.
 
-#### `_check_unzip($unzip_path)`
+#### `_is_zip($file)`
 
-Verifies unzip binary availability.
-
-#### `_run($command_list)`
-
-Executes external commands and captures output.
+Checks for a ZIP file signature before opening the archive.
 
 #### `_YAMLLoad($string, $info)`
 
@@ -185,7 +180,6 @@ Hash defining valid constructor parameters and their descriptions.
 ```perl
 {
     'filename' => 'Path to the artifact',
-    'unzip'    => 'Path to the unzip program',
     'debug'    => 'Enable debug mode',
     'verbose'  => 'Enable verbose mode'
 }
@@ -199,13 +193,12 @@ Common error scenarios:
 
 - **File not found:** "Filename not found: {path}"
 - **Invalid artifact:** "is not a ZIP file" or "is not a valid artifact"
-- **Missing unzip:** "UnZip not found as <path>"
 - **Invalid attribute:** "<key> is not an attribute of this Artifact"
 - **YAML parse error:** "YAMLLoad failed on string"
 
 ## Version
 
-Current version: 0.14.0
+Current version: 0.16.0
 
 Check version:
 

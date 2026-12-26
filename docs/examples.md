@@ -285,17 +285,6 @@ foreach my $entry (@report) {
 
 ## Advanced Usage
 
-### Custom UnZip Path
-
-```perl
-use Qiime2::Artifact;
-
-my $artifact = Qiime2::Artifact->new({
-    filename => 'artifact.qza',
-    unzip => '/usr/local/bin/unzip'
-});
-```
-
 ### Debug Mode
 
 ```perl

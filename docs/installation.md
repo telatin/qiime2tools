@@ -40,7 +40,6 @@ dzil install
 ### System Requirements
 
 - **Perl**: Version 5.14 or later
-- **UnZip**: Version 6.00 or compatible (must be available in PATH)
 
 ### Perl Module Dependencies
 
@@ -50,7 +49,7 @@ The following Perl modules are required:
 - `Cwd` (3.31+)
 - `Term::ANSIColor` (3.00+)
 - `YAML::PP` (v0.39.0 or later)
-- `Capture::Tiny` (0.48+)
+- `IO::Uncompress::Unzip` (core, 0+)
 - `File::Basename` (2.82+)
 - `autodie` (2.10+)
 - `Data::Dumper` (2.1+)
@@ -58,7 +57,6 @@ The following Perl modules are required:
 
 ### Optional Dependencies
 
-- `File::Which` - For improved binary detection
 - `biom` tool - For automatic BIOM to TSV conversion with qzoom
 
 ## Verifying Installation
@@ -76,31 +74,6 @@ qzoom --version
 ```
 
 ## Troubleshooting
-
-### UnZip Not Found
-
-If you get an error about `unzip` not being found:
-
-**Linux (Debian/Ubuntu):**
-```bash
-sudo apt-get install unzip
-```
-
-**macOS:**
-```bash
-brew install unzip
-```
-
-**Specifying Custom UnZip Path:**
-
-If `unzip` is not in your PATH, you can specify its location:
-
-```perl
-my $artifact = Qiime2::Artifact->new({
-    filename => 'artifact.qza',
-    unzip => '/usr/local/bin/unzip'
-});
-```
 
 ### YAML::PP Version Issues
 
